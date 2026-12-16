@@ -1,0 +1,234 @@
+{
+  "info": {
+    "name": "TokoLokal RESTful API v1",
+    "_postman_id": "8e31d41f-1f3b-4c56-9a3a-tokolokal-v1",
+    "description": "Koleksi dokumentasi RESTful API v1 untuk aplikasi TokoLokal (Toko Online UMKM Laravel 12).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "produk_id",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Login (Admin / Pelanggan)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@tokolokal.id\",\n  \"password\": \"password123\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/login",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "login"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK - Login Berhasil",
+          "status": "OK",
+          "code": 200,
+          "body": "{\n  \"success\": true,\n  \"message\": \"Login berhasil.\",\n  \"data\": {\n    \"token\": \"1|exampleSanctumToken\",\n    \"token_type\": \"Bearer\",\n    \"user\": {\n      \"id\": 1,\n      \"name\": \"Admin TokoLokal\",\n      \"email\": \"admin@tokolokal.id\",\n      \"role\": \"admin\"\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "2. Daftar Produk",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/produk?search=kopi&per_page=10",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "produk"],
+          "query": [
+            { "key": "search", "value": "kopi" },
+            { "key": "per_page", "value": "10" }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK - Daftar Produk",
+          "status": "OK",
+          "code": 200,
+          "body": "{\n  \"success\": true,\n  \"message\": \"Daftar produk berhasil ditampilkan.\",\n  \"data\": {\n    \"items\": [],\n    \"meta\": {\n      \"current_page\": 1,\n      \"last_page\": 1,\n      \"per_page\": 10,\n      \"total\": 1\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "3. Detail Produk",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/produk/{{produk_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "produk", "{{produk_id}}"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK - Detail Produk",
+          "status": "OK",
+          "code": 200,
+          "body": "{\n  \"success\": true,\n  \"message\": \"Detail produk berhasil ditampilkan.\",\n  \"data\": {\n    \"id\": 1,\n    \"nama_produk\": \"Kopi Arabika Gayo Sangrai Medium 250g\",\n    \"harga\": 78000,\n    \"stok\": 25\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "4. Tambah Produk (Admin)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"kategori_id\": 1,\n  \"nama_produk\": \"Kopi Robusta Lampung 200g\",\n  \"deskripsi\": \"Kopi robusta pilihan khas Lampung.\",\n  \"harga\": 55000,\n  \"stok\": 20\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/produk",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "produk"]
+        }
+      },
+      "response": [
+        {
+          "name": "201 Created - Produk Ditambahkan",
+          "status": "Created",
+          "code": 201,
+          "body": "{\n  \"success\": true,\n  \"message\": \"Produk berhasil ditambahkan.\",\n  \"data\": {\n    \"id\": 13,\n    \"nama_produk\": \"Kopi Robusta Lampung 200g\",\n    \"harga\": 55000,\n    \"stok\": 20\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "5. Ubah Produk (Admin)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"kategori_id\": 1,\n  \"nama_produk\": \"Kopi Robusta Lampung Premium 250g\",\n  \"deskripsi\": \"Kopi robusta kemasan baru.\",\n  \"harga\": 62000,\n  \"stok\": 15\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/produk/{{produk_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "produk", "{{produk_id}}"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK - Produk Diperbarui",
+          "status": "OK",
+          "code": 200,
+          "body": "{\n  \"success\": true,\n  \"message\": \"Produk berhasil diperbarui.\",\n  \"data\": {\n    \"id\": 13,\n    \"nama_produk\": \"Kopi Robusta Lampung Premium 250g\",\n    \"harga\": 62000,\n    \"stok\": 15\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "6. Hapus Produk (Admin)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/produk/{{produk_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "produk", "{{produk_id}}"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK - Produk Dihapus",
+          "status": "OK",
+          "code": 200,
+          "body": "{\n  \"success\": true,\n  \"message\": \"Produk berhasil dihapus.\",\n  \"data\": null\n}"
+        }
+      ]
+    },
+    {
+      "name": "7. Checkout Berhasil (Pelanggan)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"items\": [\n    {\n      \"produk_id\": 1,\n      \"jumlah\": 2\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/checkout",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "checkout"]
+        }
+      },
+      "response": [
+        {
+          "name": "201 Created - Checkout Berhasil",
+          "status": "Created",
+          "code": 201,
+          "body": "{\n  \"success\": true,\n  \"message\": \"Checkout berhasil diproses.\",\n  \"data\": {\n    \"kode_pesanan\": \"TL-20261216154500-AB12\",\n    \"total_harga\": 156000,\n    \"status\": \"Menunggu\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "8. Checkout Gagal Stok Tidak Cukup (Pelanggan)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"items\": [\n    {\n      \"produk_id\": 1,\n      \"jumlah\": 9999\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/checkout",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "checkout"]
+        }
+      },
+      "response": [
+        {
+          "name": "422 Unprocessable Entity - Stok Tidak Mencukupi",
+          "status": "Unprocessable Entity",
+          "code": 422,
+          "body": "{\n  \"success\": false,\n  \"message\": \"Validasi gagal.\",\n  \"data\": {\n    \"errors\": {\n      \"stok\": [\n        \"Stok produk tidak mencukupi.\"\n      ]\n    }\n  }\n}"
+        }
+      ]
+    }
+  ]
+}
