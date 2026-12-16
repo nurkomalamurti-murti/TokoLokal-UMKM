@@ -196,13 +196,20 @@ class TokoLokalSeeder extends Seeder
         $produks = [];
         foreach ($produkData as $item) {
             $slug = Str::slug($item['nama_produk']);
-            $fotoPath = "produk/{$slug}.svg";
-            Storage::disk('public')->put($fotoPath, $this->generateProductSvg(
-                $item['tema'][0],
-                $item['tema'][1],
-                $item['tema'][2],
-                $item['nama_produk']
-            ));
+            $sourceJpg = database_path("seeders/images/{$slug}.jpg");
+
+            if (file_exists($sourceJpg)) {
+                $fotoPath = "produk/{$slug}.jpg";
+                Storage::disk('public')->put($fotoPath, file_get_contents($sourceJpg));
+            } else {
+                $fotoPath = "produk/{$slug}.svg";
+                Storage::disk('public')->put($fotoPath, $this->generateProductSvg(
+                    $item['tema'][0],
+                    $item['tema'][1],
+                    $item['tema'][2],
+                    $item['nama_produk']
+                ));
+            }
 
             $produks[$slug] = Produk::create([
                 'kategori_id' => $kategoris[$item['kategori']]->id,

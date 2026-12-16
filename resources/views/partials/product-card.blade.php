@@ -5,7 +5,7 @@
                 src="{{ $produk->fotoUrl() }}"
                 alt="{{ $produk->nama_produk }}"
                 class="w-100 toko-product-img"
-                style="height: 215px; object-fit: cover;"
+                style="height: 235px; object-fit: cover;"
             >
         </a>
         <span class="badge toko-badge-cat position-absolute top-0 start-0 m-3">
